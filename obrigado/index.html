@@ -15,11 +15,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@300;400;600&display=swap">
 <script>
   /* ====== CONFIGURAÇÃO — edite só aqui ====== */
-  // Cole aqui o ID do vídeo do YouTube quando ele estiver pronto.
-  // Ex.: no link https://youtu.be/AbC123xYz o ID é "AbC123xYz".
-  // Enquanto estiver vazio, a página mostra o aviso "vídeo em breve".
-  var VIDEO_ID = "";
-
   // WhatsApp que recebe as mensagens do botão (só números, com 55 e DDD).
   var WHATSAPP = "5549999414937";
   var WHATSAPP_MSG = "Oi! Recebi o brinde da Oquíron 🎁";
@@ -44,11 +39,11 @@ body {
     var(--bg);
   color: var(--fg);
   font: 400 16px/1.6 "Manrope", system-ui, sans-serif;
-  padding: calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 32px);
+  padding: calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 32px);
   display: flex; justify-content: center;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 26px; }
+.wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 20px; }
 
 .brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .brand .name { font: 800 30px/1 "Sora", sans-serif; letter-spacing: -.02em; }
@@ -58,23 +53,28 @@ body {
 .ribbon::before, .ribbon::after { content: ""; height: 1px; width: 48px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .ribbon::after { transform: scaleX(-1); }
 
-h1 { font: 800 clamp(28px, 8vw, 38px)/1.12 "Sora", sans-serif; letter-spacing: -.02em; text-align: center; margin: 0; text-wrap: balance; }
+h1 { font: 800 clamp(26px, 7.4vw, 36px)/1.12 "Sora", sans-serif; letter-spacing: -.02em; text-align: center; margin: 0; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--gold); }
 .lede { text-align: center; color: var(--muted); margin: -8px auto 0; max-width: 36ch; }
 
 .video {
-  position: relative; aspect-ratio: 9 / 16; width: 100%; max-height: 72svh;
+  position: relative; aspect-ratio: 9 / 16; width: min(100%, calc(74svh * 9 / 16));
   border-radius: 18px; overflow: hidden; background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: 0 0 0 4px var(--gold-soft), 0 24px 60px rgba(0,0,0,.5);
   margin: 0 auto;
 }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.soon { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; }
-.soon .ring { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; margin: 0 auto 16px; animation: pulse 2.4s ease-in-out infinite; }
-.soon .ring::after { content: ""; border-left: 16px solid var(--gold); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 5px; }
-.soon b { display: block; font: 600 17px/1.3 "Sora", sans-serif; }
-.soon span { color: var(--muted); font-size: 14px; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.play {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px;
+  padding: 0; border: 0; cursor: pointer; color: var(--fg);
+  background: rgba(10,8,6,.28); text-shadow: 0 1px 8px rgba(0,0,0,.6);
+  font: 600 15px/1 "Sora", sans-serif; letter-spacing: .02em;
+}
+.play .ring { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(10,8,6,.55); display: grid; place-items: center; animation: pulse 2.4s ease-in-out infinite; }
+.play .ring::after { content: ""; border-left: 18px solid var(--gold); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 6px; }
+.play:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.play[hidden] { display: none; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,146,31,.35); } 50% { box-shadow: 0 0 0 14px rgba(201,146,31,0); } }
 
 .msg { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
@@ -101,7 +101,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6
 .fade { opacity: 0; transform: translateY(10px); animation: in .7s ease forwards; }
 .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; } .d5 { animation-delay: .45s; }
 @keyframes in { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } .soon .ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } .play .ring { animation: none; } }
 </style>
 </head>
 <body>
@@ -117,14 +117,12 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6
   </div>
   <p class="lede fade d2" id="lede">Gravamos uma mensagem especial para você. Dá o play.</p>
 
-  <div class="video fade d3" id="video">
-    <div class="soon" id="soon">
-      <div>
-        <div class="ring" aria-hidden="true"></div>
-        <b>Vídeo chegando em breve</b>
-        <span>Volte aqui em alguns dias, é só encostar o celular na caixinha de novo.</span>
-      </div>
-    </div>
+  <div class="video fade d3">
+    <video id="vid" src="video.mp4" poster="capa.jpg" preload="metadata" playsinline></video>
+    <button class="play" id="play" type="button" aria-label="Assistir à mensagem">
+      <span class="ring" aria-hidden="true"></span>
+      Assistir à mensagem
+    </button>
   </div>
 
   <div class="msg fade d4">
@@ -146,19 +144,19 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6
 
 <script>
 (function () {
-  var box = document.getElementById("video");
-  var id = (VIDEO_ID || "").trim();
-  if (id) {
-    var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&playsinline=1&modestbranding=1";
-    f.title = "Mensagem da Oquíron Digital";
-    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    box.innerHTML = "";
-    box.appendChild(f);
-  } else {
-    document.getElementById("lede").textContent = "Estamos preparando uma mensagem especial para você.";
-  }
+  var vid = document.getElementById("vid");
+  var play = document.getElementById("play");
+  play.addEventListener("click", function () {
+    vid.controls = true;
+    play.hidden = true;
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () { play.hidden = false; });
+  });
+  vid.addEventListener("ended", function () {
+    vid.controls = false;
+    vid.currentTime = 0;
+    play.hidden = false;
+  });
   document.getElementById("wa").href =
     "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WHATSAPP_MSG);
 })();
